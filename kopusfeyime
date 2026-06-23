@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sürpriz ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#ff9ecf,#ffd6e8);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    text-align:center;
+}
+
+h1{color:white;}
+
+button{
+    padding:15px 25px;
+    border:none;
+    border-radius:12px;
+    font-size:20px;
+    margin:10px;
+}
+
+#yesBtn{background:green;color:white;}
+#noBtn{background:red;color:white;position:absolute;}
+
+#result{display:none;}
+
+.heart{
+    position:fixed;
+    font-size:25px;
+    animation:up 4s linear forwards;
+}
+
+@keyframes up{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="wearethepeople.mp3" type="audio/mpeg">
+</audio>
+
+<div id="question">
+    <h1>Eskisi gibi olmaya söz veriyor musun? ❤️</h1>
+
+    <button id="yesBtn">Evet ❤️</button>
+    <button id="noBtn">Hayır 😢</button>
+</div>
+
+<div id="result">
+    <h1>❤️</h1>
+    <p style="color:white;font-size:18px;max-width:600px;">
+        Sevgilim,<br><br>
+
+        İyi ki hayatıma girmişsin.<br>
+        Seni çok seviyorum.<br><br>
+
+        Hayatımın en güzel anlarını seninle yaşayıp biriktiriyorum.<br><br>
+
+        Nice mutlu anılara... Dileğim ölene dek beraber olup en kısa sürede sarılmak.<br><br>
+
+        Senden tek isteğim bizi yarı yolda bırakmaman.
+    </p>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+let size = 1;
+
+noBtn.addEventListener("mouseover", ()=>{
+    noBtn.style.left = Math.random()*window.innerWidth+"px";
+    noBtn.style.top = Math.random()*window.innerHeight+"px";
+    size += 0.2;
+    yesBtn.style.transform = "scale("+size+")";
+});
+
+function heart(){
+    let h=document.createElement("div");
+    h.classList.add("heart");
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+}
+
+yesBtn.onclick=()=>{
+    document.getElementById("question").style.display="none";
+    document.getElementById("result").style.display="block";
+
+    document.getElementById("music").play();
+    setInterval(heart,300);
+}
+</script>
+
+</body>
+</html>
